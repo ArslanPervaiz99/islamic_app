@@ -1,3 +1,4 @@
+import 'package:islamic_app/screens/tasbih_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'coming_soon_screen.dart';
@@ -40,7 +41,9 @@ class HomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => ComingSoonScreen(title: title),
+                    builder: (_) => title == 'Tasbih Counter'
+                        ? const TasbihScreen()
+                        : ComingSoonScreen(title: title),
                   ),
                 );
               },
