@@ -1,4 +1,5 @@
 import 'package:islamic_app/screens/dua_screen.dart';
+import 'package:islamic_app/screens/names_screen.dart';
 import 'package:islamic_app/screens/tasbih_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,8 +16,8 @@ class HomeScreen extends StatelessWidget {
     final features = [
       ('Tasbih Counter', Icons.touch_app),
       ('Daily Duas', Icons.menu_book),
-      ('99 Names of Allah', Icons.star),
-      ('99 Names of Prophet SAW', Icons.star),
+      ('99 Names of ALLAH', Icons.star),
+      ('99 Names of Prophet MUHAMMAD SAW', Icons.star),
     ];
 
     return Scaffold(
@@ -45,6 +46,10 @@ class HomeScreen extends StatelessWidget {
                     builder: (_) => switch (title) {
                       'Tasbih Counter' => const TasbihScreen(),
                       'Daily Duas' => const DuaScreen(),
+                      '99 Names of ALLAH' => const NamesScreen(showName: false),
+                      '99 Names of Prophet MUHAMMAD SAW' => const NamesScreen(
+                        showName: true,
+                      ),
                       _ => ComingSoonScreen(title: title),
                     },
                   ),
